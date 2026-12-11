@@ -176,11 +176,7 @@ internal sealed class BrowserSession
 
     internal void Close()
     {
-        // Always flip Active off first — if any step below hangs or
-        // throws, we don't want a stale Active=true blocking future
-        // Opens or making the browser think it's still up.
         bool wasActive = Active;
-        Active = false;
         long t0 = System.Environment.TickCount64;
         long step;
         try
@@ -195,13 +191,22 @@ internal sealed class BrowserSession
             try
             {
                 if (_overlay != null && GodotObject.IsInstanceValid(_overlay))
+                {
+                    // Unlike the live run, this preview is outside the scene
+                    // container. Release its native map subscription explicitly.
+                    SpawnedNRun?.GlobalUi?.MapScreen?.CleanUp();
+                    // Child exit handlers still resolve NRun.Instance. Detach
+                    // synchronously while that lookup points at the preview.
+                    _overlay.GetParent()?.RemoveChild(_overlay);
                     _overlay.QueueFreeSafely();
+                }
             }
             catch (Exception ex)
             {
                 GD.PrintErr($"{RetryMod.LogPrefix}Close overlay free: {ex.Message}");
             }
 
+            Active = false;
             GD.Print($"{RetryMod.LogPrefix}Close step overlay-free {System.Environment.TickCount64 - step}ms");
             _hud = null;
             _overlay = null;

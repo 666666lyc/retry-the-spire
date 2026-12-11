@@ -4,9 +4,9 @@
 
 **[Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3813193061)** · **[最新版本](https://github.com/666666lyc/retry-the-spire/releases/latest)** · **[安装指南](INSTALL.md)**
 
-当前版本：**v0.8.0**
+当前版本：**v0.8.1**
 
-同一安装包适配正式版 **v0.111.1** 和 public-beta **v0.113.1**，包含愚者及 Dread／Blitz 模式。两条分支使用同一 DLL；多人玩家必须使用相同游戏版本。验证范围及待测项目见[回归记录](docs/TESTING.md)。
+同一安装包适配正式版 **v0.111.1** 和 public-beta **v0.115.0**，包含愚者及 Dread／Blitz 模式。两条分支使用同一 DLL；多人玩家必须使用相同游戏版本。验证范围及待测项目见[回归记录](docs/TESTING.md)。
 
 [简体中文](#简体中文) | [English](#english)
 
@@ -157,9 +157,9 @@ Reroll a fight, retry the current room, or resume a *Slay the Spire 2* run from 
 
 **[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3813193061)** · **[Latest release](https://github.com/666666lyc/retry-the-spire/releases/latest)** · **[Installation guide](INSTALL.md)**
 
-Current release: **v0.8.0**
+Current release: **v0.8.1**
 
-One package supports main branch **v0.111.1** and public-beta **v0.113.1**, including the Fool and Dread/Blitz modes. Both branches use the same DLL; multiplayer peers must use matching game builds. See the [verification record](docs/TESTING.md) for tested and pending scenarios.
+One package supports main branch **v0.111.1** and public-beta **v0.115.0**, including the Fool and Dread/Blitz modes. Both branches use the same DLL; multiplayer peers must use matching game builds. See the [verification record](docs/TESTING.md) for tested and pending scenarios.
 
 > [!IMPORTANT]
 > Retry the Spire is a modified fork of [sts2mods/Retry](https://github.com/sts2mods/Retry). Do not enable both mods at the same time: they patch the same screens and run-loading paths.

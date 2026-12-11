@@ -7,6 +7,8 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Ascension;
 using MegaCrit.Sts2.Core.Entities.Rngs;
 using MegaCrit.Sts2.Core.Map;
+using MegaCrit.Sts2.Core.Helpers;
+using MegaCrit.Sts2.Core.Platform;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Runs;
@@ -91,6 +93,32 @@ internal static class GameCompatibility
         save.GameMode = RetryMode(save.GameMode, custom);
         SetCustom(save, custom);
         save.DailyTime = null;
+    }
+
+    internal static void WriteAbandonedHistory(SerializableRun save)
+    {
+        // The beta returns a progress result where public returns void. Even an
+        // unused return value is part of the method reference in compiled IL.
+        var update = typeof(SaveManager).GetMethod("UpdateProgressWithRunData", [typeof(SerializableRun), typeof(bool)])
+            ?? throw new MissingMethodException(nameof(SaveManager), "UpdateProgressWithRunData");
+        var history = typeof(RunHistoryUtilities);
+        var create = history.GetMethod("CreateRunHistoryEntry", [typeof(SerializableRun), typeof(bool), typeof(bool), typeof(int), typeof(PlatformType)]);
+        object?[] arguments;
+        if (create != null)
+        {
+            // Progress updates can reset the streak. Capture it first, as the native menu does.
+            var streak = typeof(AscensionHelper).GetMethod("GetDreadStreak", [typeof(SerializableRun)])
+                ?? throw new MissingMethodException(nameof(AscensionHelper), "GetDreadStreak");
+            arguments = [save, false, true, streak.Invoke(null, [save]), save.PlatformType];
+        }
+        else
+        {
+            create = history.GetMethod("CreateRunHistoryEntry", [typeof(SerializableRun), typeof(bool), typeof(bool), typeof(PlatformType)])
+                ?? throw new MissingMethodException(nameof(RunHistoryUtilities), "CreateRunHistoryEntry");
+            arguments = [save, false, true, save.PlatformType];
+        }
+        update.Invoke(SaveManager.Instance, [save, false]);
+        create.Invoke(null, arguments);
     }
 
     internal static Dictionary<RunRngType, int> Counters(SerializableRunRngSet rng) => rng.Rngs.ToDictionary(kv => kv.Key, kv => kv.Value.counter);

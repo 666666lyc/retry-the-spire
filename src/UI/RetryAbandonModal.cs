@@ -40,7 +40,16 @@ public static class RetryAbandonModal
                 return;
             completed = true;
             GD.Print($"{RetryMod.LogPrefix}abandon modal choice={choice} reason={reason} title={title}");
-            onChoice(choice);
+            try
+            {
+                onChoice(choice);
+            }
+            catch (Exception ex)
+            {
+                GD.PrintErr($"{RetryMod.LogPrefix}abandon confirmation failed: {ex}");
+                // Let the current popup finish dismissing before showing the error.
+                Callable.From(() => OneButtonNotice.Show("重打 / Retry", ex.GetBaseException().Message, "OK", () => { })).CallDeferred();
+            }
         }
 
         try

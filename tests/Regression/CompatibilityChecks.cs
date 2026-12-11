@@ -133,6 +133,12 @@ internal static class CompatibilityChecks
             Require(saveType.GetProperty("DailyTime")!.GetValue(dailySave) == null, "native daily timestamp retained");
             if (saveType.GetProperty("IsCustomGame") != null) Require(Read(dailySave, "IsCustomGame") is true, "native daily retry lost custom flag");
         });
+        check("saved run abandonment compiles against the loaded game", () =>
+        {
+            // A missing method reference used to prevent even the skip-history branch from entering.
+            foreach (var name in new[] { "PerformAbandon", "PerformMultiplayerAbandon" })
+                System.Runtime.CompilerServices.RuntimeHelpers.PrepareMethod(Mod("RunAbandonment").GetMethod(name, All)!.MethodHandle);
+        });
         check("required private game members remain available", () =>
         {
             foreach (var type in new[] { "StateAccessor", "QuickRoomRestart", "RestartPacketSender", "RestartProtocol_ClientLobbyPatch", "RngSnapshotStore", "SnapshotPersistence", "RunTimeOffset", "HistoryPrePopulator", "EventListPatcher" })

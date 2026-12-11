@@ -1,8 +1,8 @@
 # Installing Retry the Spire
 
-Current release: **v0.8.0**
+Current release: **v0.8.1**
 
-Use this same package for main branch **v0.111.1** or public-beta **v0.113.1**.
+This build supports main branch **v0.111.1** and public-beta **v0.115.0**.
 The Fool, Dread and Blitz are supported on the beta branch. Multiplayer peers
 must use the same game build. Complete native history snapshots belong to the
 game build that captured them; incompatible snapshots are retained and rejected
